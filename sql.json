@@ -1447,13 +1447,13 @@
 
    // DECLARAR_VARIAVEIS
    "DECLARAR_VARIAVEIS": {
-		"scope": "sql",
-		"prefix": "ZVAR",
-		"body": [
-			"DECLARE @${1:CONTRIB_PATRONAL} DECIMAL(10,2) = ${2:176667}/${3:100}" // Declara variável decimal já com valor calculado (divisão)
-		],
-		"description": "DECLARAR_VARIAVEL"
-   },
+	"scope": "sql",
+	"prefix": "ZVAR",
+	"body": [
+	  "DECLARE @${1:CONTRIB_PATRONAL} ${2:DECIMAL}${3:(10,2)} = ${4:176667}/${5:100}" // Declara variável decimal já com valor calculado (divisão)
+	],
+	"description": "DECLARAR_VARIAVEL"
+  },
   
   // COLACATEGORIAS
   "COLACATEGORIAS": {
@@ -1693,6 +1693,27 @@
 	],
 	"description": "SITUACA_DO_REGISTRO"
   },
+
+  	// ZCOLAFGB
+	"ZCOLAFGB": {
+		"scope": "sql",
+		"prefix": "ZCOLAFGB",
+		"body": [
+		"'1813', -- ARTE",
+		"'2400', -- BIOLOGIA",
+		"'8468', -- CIENCIAS",
+		"'1900', -- EDUCACAO FISICA",
+		"'3100', -- FILOSOFIA",
+		"'2600', -- FISICA",
+		"'2100', -- GEOGRAFIA",
+		"'2200', -- HISTORIA",
+		"'8467', -- LINGUA INGLESA",
+		"'1100', -- LINGUA PORTUGUESA",
+		"'2700', -- MATEMATICA",
+		"'2800'  -- QUIMICA" // Último item SEM vírgula (para fechar lista IN)
+		],
+		"description": "COLA_FGB"
+	},
   
   // SELECIONARMENORMAIORDADODACOLUNA
   "SELECIONARMENORMAIORDADODACOLUNA": {
