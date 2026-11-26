@@ -1738,6 +1738,35 @@
 		],
 		"description": "COLA_DISC_CASE"
 	},
+
+	// ZCOLA_DISC_TEMP
+	"ZCOLA_DISC_TEMP": {
+		"scope": "sql",
+		"prefix": "ZCOLA_DISC_TEMP",
+		"body": [
+		"DROP TABLE IF EXISTS #TEMP_DISCIPLINA", // Remove a temp se já existir (permite reexecutar o script)
+		"CREATE TABLE #TEMP_DISCIPLINA (",
+		"    MATERIA     VARCHAR(100),", // Código da disciplina
+		"    DEN_MATERIA VARCHAR(100)",  // Denominação da disciplina
+		"    )",
+		"INSERT INTO #TEMP_DISCIPLINA (MATERIA, DEN_MATERIA) VALUES",
+		"('1813','ARTE'),",
+		"('2400','BIOLOGIA'),",
+		"('8468','CIENCIAS'),",
+		"('1900','EDUCACAO FISICA'),",
+		"('3100','FILOSOFIA'),",
+		"('2600','FISICA'),",
+		"('2100','GEOGRAFIA'),",
+		"('2200','HISTORIA'),",
+		"('8467','LINGUA INGLESA'),",
+		"('1100','LINGUA PORTUGUESA'),",
+		"('2700','MATEMATICA'),",
+		"('2800','QUIMICA')", // Último VALUES sem vírgula
+		"",
+		"SELECT * FROM #TEMP_DISCIPLINA" // Conferência da carga
+		],
+		"description": "CRIAR TEMPORÁRIA COM DISCIPLINAS FGB"
+	},
   
   // SELECIONARMENORMAIORDADODACOLUNA
   "SELECIONARMENORMAIORDADODACOLUNA": {
