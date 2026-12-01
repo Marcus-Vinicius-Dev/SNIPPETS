@@ -1733,6 +1733,7 @@
 		"       WHEN A.CD_DISCIPLINA = '1100' THEN '1100 - LINGUA PORTUGUESA'",
 		"       WHEN A.CD_DISCIPLINA = '2700' THEN '2700 - MATEMATICA'",
 		"       WHEN A.CD_DISCIPLINA = '2800' THEN '2800 - QUIMICA'",
+		"       WHEN A.CD_DISCIPLINA = '2300' THEN '2300 - SOCIOLOGIA'",
 		"       ELSE A.CD_DISCIPLINA", // Fallback: mantém o código original se não bater
 		"    END AS CD_DISCIPLINA" // Alias do CASE
 		],
@@ -1761,11 +1762,46 @@
 		"('8467','LINGUA INGLESA'),",
 		"('1100','LINGUA PORTUGUESA'),",
 		"('2700','MATEMATICA'),",
-		"('2800','QUIMICA')", // Último VALUES sem vírgula
+		"('2800','QUIMICA'),", 
+		"('2300','SOCIOLOGIA')", 
 		"",
 		"SELECT * FROM #TEMP_DISCIPLINA" // Conferência da carga
 		],
 		"description": "CRIAR TEMPORÁRIA COM DISCIPLINAS FGB"
+	},
+
+	// ZCOLA_CHECKPOINT
+	"ZCOLA_CHECKPOINT": {
+		"scope": "python",
+		"prefix": "ZCOLA_CHECKPOINT",
+		"body": [
+		"# 🔧 Exemplo: como adicionar checkpoint a outra função",
+		"# Se você quisesse que processar_conv_fazenda_gerar_parquet também tivesse checkpoint, adicionaria:",
+		"",
+		"# 1. No início da função, depois de carregar o df:",
+		"caminho_progresso = str(caminho_saida).replace(\".parquet\", \"_PROGRESSO.parquet\")", // Deriva o caminho do checkpoint a partir do arquivo final
+		"df_prog, ultimo_idx = _carregar_progresso(caminho_progresso)", // Tenta carregar progresso anterior
+		"inicio_idx = 0", // Índice inicial padrão (do começo)
+		"if df_prog is not None and ultimo_idx >= 0:", // Se há checkpoint válido
+		"    if _perguntar_retomar():", // Pergunta ao usuário se quer retomar
+		"        # mesclar df_prog com df...",
+		"        inicio_idx = ultimo_idx + 1", // Retoma da linha seguinte à última processada
+		"",
+		"# 2. No loop for:",
+		"for idx, row in df.iterrows():",
+		"    if idx < inicio_idx:", // Pula linhas já processadas
+		"        continue",
+		"    ...",
+		"",
+		"# 3. A cada 10 linhas:",
+		"if (idx + 1) % 10 == 0:", // A cada 10 iterações
+		"    _salvar_progresso(df, caminho_progresso, idx, cpf)", // Salva checkpoint
+		"",
+		"# 4. No final:",
+		"# salvar parquet final + apagar checkpoint",
+		"Ou seja: as 3 funções são reutilizáveis, mas você precisa chamá-las dentro de cada função que quiser proteger." // Observação final
+		],
+		"description": "COLA_CHECKPOINT"
 	},
   
   // SELECIONARMENORMAIORDADODACOLUNA
