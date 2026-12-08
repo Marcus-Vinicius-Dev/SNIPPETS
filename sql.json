@@ -30662,6 +30662,16 @@
 			") || '%' AS ${1:COLUNA},"
 		],
 		"description": "CONVERTE PARA PORCENTAGEM"
-		}
+	},
+
+	// ZTRUNCAR
+	"ZTRUNCAR": {
+		"scope": "sql",
+		"prefix": "ZTRUNCAR",
+		"body": [
+			"FLOOR(${1:COLUNA}) AS ${2:[COLUNA]}" // FLOOR arredonda para baixo (trunca a parte decimal); alias opcional entre colchetes
+		],
+		"description": "TRUNCAR"
+	}
 
   }
